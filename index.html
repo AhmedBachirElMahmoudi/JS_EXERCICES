@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Test Page</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .code {
+            background: rgba(56, 189, 248, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-color);
+            font-size: 0.9em;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+    </style>
+    <script src="EXERCICE1.js" defer></script>
+    <script src="EXERCICE2.js" defer></script>
+    <script src="EXERCICE3.js" defer></script>
+    <script src="EXERCICE4.js" defer></script>
+    <script src="EXERCICE5.js" defer></script>
+    <script src="EXERCICE6.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>JavaScript Environment</h1>
+
+        <!-- Exercise 1 Section -->
+        <div style="margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+            <p><strong>Exercice 1: Compte Bancaire</strong></p>
+            <form id="create-account-form"
+                style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                <div style="text-align: left;">
+                    <label for="titulaire"
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Titulaire</label>
+                    <input type="text" id="titulaire" required placeholder="Ex: John Doe"
+                        style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                </div>
+
+                <div style="text-align: left;">
+                    <label for="solde"
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Solde
+                        Initial</label>
+                    <input type="number" id="solde" required placeholder="Ex: 100"
+                        style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                </div>
+
+                <button type="submit"
+                    style="background: var(--accent-color); color: #0f172a; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">
+                    Créer Compte
+                </button>
+            </form>
+            <div id="accounts-list" style="display: flex; flex-direction: column; gap: 1rem; text-align: left;"></div>
+        </div>
+
+        <!-- Exercise 2 Section -->
+        <div>
+            <p><strong>Exercice 2: Utilisateur</strong></p>
+            <form id="create-user-form" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                <div style="text-align: left;">
+                    <label for="user-nom"
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Nom</label>
+                    <input type="text" id="user-nom" required placeholder="Ex: Bob"
+                        style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <div style="text-align: left; flex: 1;">
+                        <label for="user-age"
+                            style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Age</label>
+                        <input type="number" id="user-age" required placeholder="Ex: 20"
+                            style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    </div>
+                    <div style="text-align: left; flex: 2;">
+                        <label for="user-email"
+                            style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email</label>
+                        <input type="text" id="user-email" required placeholder="Ex: bob@test.com"
+                            style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    style="background: #a855f7; color: #ffffff; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">
+                    Créer Utilisateur
+                </button>
+            </form>
+            <div id="users-list" style="display: flex; flex-direction: column; gap: 1rem; text-align: left;"></div>
+        </div>
+
+        <!-- Exercise 3 Section -->
+        <div>
+            <p><strong>Exercice 3: Héritage</strong></p>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <!-- Personne Form Removed -->
+
+                <!-- Etudiant Form -->
+                <form id="create-etudiant-form"
+                    style="flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <p style="margin: 0; color: #a855f7; font-size: 0.9em;">Créer Étudiant</p>
+                    <input type="text" id="etudiant-nom" required placeholder="Nom"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="text" id="etudiant-prenom" required placeholder="Prénom"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="text" id="etudiant-niveau" required placeholder="Niveau (ex: L3)"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <button type="submit"
+                        style="background: #a855f7; color: white; border: none; padding: 0.5rem; border-radius: 4px; font-weight: 600; cursor: pointer;">
+                        Créer
+                    </button>
+                </form>
+            </div>
+            <div id="exercice3-output" style="display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+            </div>
+        </div>
+
+        <!-- Exercise 4 Section -->
+        <div>
+            <p><strong>Exercice 4: Polymorphisme</strong></p>
+            <button id="btn-exercice4"
+                style="width: 100%; background: #eab308; color: #0f172a; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 1rem;">
+                Faire crier les animaux
+            </button>
+            <div id="exercice4-output" style="display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+            </div>
+        </div>
+
+        <!-- Exercise 5 Section -->
+        <div>
+            <p><strong>Exercice 5: Abstraction</strong></p>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <form id="calc-rect-form"
+                    style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <p style="margin: 0; color: #f87171; font-size: 0.9em;">Rectangle</p>
+                    <input type="number" id="rect-w" required placeholder="Largeur"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="number" id="rect-h" required placeholder="Hauteur"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <button type="submit"
+                        style="background: #ef4444; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">Calculer</button>
+                </form>
+
+                <form id="calc-cercle-form"
+                    style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <p style="margin: 0; color: #f87171; font-size: 0.9em;">Cercle</p>
+                    <input type="number" id="cercle-r" required placeholder="Rayon"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <button type="submit"
+                        style="background: #ef4444; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">Calculer</button>
+                </form>
+            </div>
+            <div id="exercice5-output" style="display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+            </div>
+        </div>
+
+        <!-- Exercise 6 Section -->
+        <div>
+            <p><strong>Exercice 6: Projet École</strong></p>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <form id="ecole-add-etudiant"
+                    style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <p style="margin: 0; color: #60a5fa; font-size: 0.9em;">Ajouter Étudiant</p>
+                    <input type="text" id="ecole-etud-nom" required placeholder="Nom"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="email" id="ecole-etud-email" required placeholder="Email"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="text" id="ecole-etud-niveau" required placeholder="Niveau"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="text" id="ecole-etud-notes" placeholder="Notes (ex: 12,15,10)"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <button type="submit"
+                        style="background: #3b82f6; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">Ajouter</button>
+                </form>
+
+                <form id="ecole-add-prof"
+                    style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <p style="margin: 0; color: #34d399; font-size: 0.9em;">Ajouter Professeur</p>
+                    <input type="text" id="ecole-prof-nom" required placeholder="Nom"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="email" id="ecole-prof-email" required placeholder="Email"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="text" id="ecole-prof-spe" required placeholder="Spécialité"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <input type="number" id="ecole-prof-salaire" required placeholder="Salaire"
+                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;">
+                    <button type="submit"
+                        style="background: #10b981; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">Ajouter</button>
+                </form>
+            </div>
+            <button id="ecole-afficher-tout"
+                style="width: 100%; background: #6366f1; color: white; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 1rem;">
+                Afficher Tout l'École
+            </button>
+            <div id="exercice6-output" style="display: flex; flex-direction: column; gap: 0.5rem; text-align: left;">
+            </div>
+        </div>
+    </div>
+
+    <div class="status">
+        <span id="status-message">All systems operational</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusMessage = document.getElementById('status-message');
+        });
+    </script>
+</body>
+
+</html>
